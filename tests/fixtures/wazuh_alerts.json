@@ -1,0 +1,257 @@
+{
+ "hits": {
+   "total": {
+     "value": 11,
+     "relation": "eq"
+   },
+   "hits": [
+     {
+       "_id": "test-vpn-001",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:30:00Z",
+         "rule": {
+           "id": "100200",
+           "level": 12,
+           "description": "Seria nieudanych logowań VPN"
+         },
+         "agent": {
+           "name": "fortigate-test"
+         },
+         "data": {
+           "srcip": "192.0.2.25",
+           "user": "test-user"
+         }
+       }
+     },
+     {
+       "_id": "test-vpn-002",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:35:00Z",
+         "rule": {
+           "id": "100200",
+           "level": 12,
+           "description": "Seria nieudanych logowań VPN"
+         },
+         "agent": {
+           "name": "fortigate-test"
+         },
+         "data": {
+           "srcip": "192.0.2.25",
+           "user": "test-user"
+         }
+       }
+     },
+     {
+       "_id": "test-vpn-003",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:36:00Z",
+         "rule": {
+           "id": "100200",
+           "level": 12,
+           "description": "Seria nieudanych logowań VPN"
+         },
+         "agent": {
+           "name": "fortigate-test"
+         },
+         "data": {
+           "srcip": "198.51.100.40",
+           "user": "test-user"
+         }
+       }
+     },
+     {
+       "_id": "test-m365-001",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:40:00Z",
+         "rule": {
+           "id": "100210",
+           "level": 12,
+           "description": "Udane logowanie — IsCompliant=False"
+         },
+         "agent": {
+           "name": "m365-test"
+         },
+         "data": {
+           "operation": "UserLoggedIn",
+           "user": "user@example.test",
+           "IsCompliant": "False",
+           "result": "success"
+         }
+       }
+     },
+     {
+       "_id": "test-m365-002",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:42:00Z",
+         "rule": {
+           "id": "100220",
+           "level": 12,
+           "description": "Operacja administracyjna M365"
+         },
+         "agent": {
+           "name": "m365-test"
+         },
+         "data": {
+           "operation": "UpdatePolicy",
+           "actor": "admin@example.test",
+           "object": "SecurityPolicy",
+           "result": "success"
+         }
+       }
+     },
+     {
+       "_id": "test-m365-003",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:45:00Z",
+         "rule": {
+           "id": "100220",
+           "level": 12,
+           "description": "Synchronizacja katalogu"
+         },
+         "agent": {
+           "name": "m365-test"
+         },
+         "data": {
+           "operation": "DirectorySync",
+           "actor": "sync-service",
+           "object": "Directory",
+           "result": "success"
+         }
+       }
+     },
+     {
+       "_id": "test-win-001",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:50:00Z",
+         "rule": {
+           "id": "100231",
+           "level": 12,
+           "description": "Zmiana członkostwa w grupie"
+         },
+         "agent": {
+           "name": "dc-test"
+         },
+         "data": {
+           "win": {
+             "system": {
+               "eventID": "4728"
+             },
+             "eventdata": {
+               "subjectUserName": "admin-test",
+               "targetUserName": "user-test",
+               "targetDomainName": "TEST",
+               "groupName": "Administrators"
+             }
+           }
+         }
+       }
+     },
+     {
+       "_id": "test-win-002",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T05:55:00Z",
+         "rule": {
+           "id": "100232",
+           "level": 12,
+           "description": "Blokada konta"
+         },
+         "agent": {
+           "name": "dc-test"
+         },
+         "data": {
+           "win": {
+             "system": {
+               "eventID": "4740"
+             },
+             "eventdata": {
+               "subjectUserName": "admin-test",
+               "targetUserName": "user-test"
+             }
+           }
+         }
+       }
+     },
+     {
+       "_id": "test-fim-001",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T06:00:00Z",
+         "rule": {
+           "id": "100240",
+           "level": 12,
+           "description": "Seria zmian integralności plików"
+         },
+         "agent": {
+           "name": "file-server-test"
+         },
+         "syscheck": {
+           "path": "C:\\Shared\\report.docx",
+           "event": "modified"
+         }
+       }
+     },
+     {
+       "_id": "test-fim-002",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T06:02:00Z",
+         "rule": {
+           "id": "100240",
+           "level": 12,
+           "description": "Seria zmian integralności plików"
+         },
+         "agent": {
+           "name": "file-server-test"
+         },
+         "syscheck": {
+           "path": "C:\\Shared\\budget.xlsx",
+           "event": "deleted"
+         }
+       }
+     },
+     {
+       "_id": "test-www-001",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T06:05:00Z",
+         "rule": {
+           "id": "100250",
+           "level": 12,
+           "description": "Seria błędów HTTP z jednego IP"
+         },
+         "agent": {
+           "name": "web-server-test"
+         },
+         "data": {
+           "srcip": "203.0.113.50",
+           "url": "/admin",
+           "status": "404"
+         }
+       }
+     },
+     {
+       "_id": "test-other-001",
+       "_index": "wazuh-alerts-test",
+       "_source": {
+         "@timestamp": "2026-10-23T06:10:00Z",
+         "rule": {
+           "id": "60120",
+           "level": 12,
+           "description": "Pozostałe zdarzenie wysokiego poziomu"
+         },
+         "agent": {
+           "name": "srv-test"
+         }
+       }
+     }
+   ]
+ }
+}

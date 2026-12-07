@@ -1,0 +1,48 @@
+{
+  "jsonrpc": "2.0",
+  "result": [
+    {
+      "eventid": "900101",
+      "objectid": "21001",
+      "name": "High disk space usage on /data",
+      "severity": "4",
+      "clock": "1792051200",
+      "acknowledged": "0",
+      "hosts": [
+        {
+          "host": "srv-storage-01",
+          "name": "Serwer magazynu 01"
+        }
+      ]
+    },
+    {
+      "eventid": "900102",
+      "objectid": "21002",
+      "name": "Backup job failed",
+      "severity": "3",
+      "clock": "1792047600",
+      "acknowledged": "1",
+      "hosts": [
+        {
+          "host": "srv-backup-01",
+          "name": "Serwer kopii zapasowych"
+        }
+      ]
+    },
+    {
+      "eventid": "900103",
+      "objectid": "21003",
+      "name": "Zabbix agent is unavailable",
+      "severity": "2",
+      "clock": "1792044000",
+      "acknowledged": "0",
+      "hosts": [
+        {
+          "host": "srv-app-02",
+          "name": "Serwer aplikacyjny 02"
+        }
+      ]
+    }
+  ],
+  "id": 1
+}

@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <!-- Podstawowe ustawienia dokumentu -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Poranny raport IT</title>
+
+    <!-- =========================================================
+         Style CSS raportu
+         ========================================================= -->
+    <style>
+        /* Główne ustawienia dokumentu */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px;
+            color: #222;
+            background: #f5f7fa;
+        }
+
+        /* Nagłówki raportu */
+        h1,
+        h2 {
+            color: #183153;
+        }
+
+        /* Kontener podsumowania raportu */
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Karty ze statystykami */
+        .card {
+            flex: 1;
+            min-width: 150px;
+            padding: 16px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        /* Wartości liczbowe w kartach */
+        .number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Sekcje raportu */
+        section {
+            margin-top: 28px;
+            padding: 18px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        /* Tabele z danymi Zabbixa i Wazuha */
+        table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+        }
+
+        /* Komórki tabel */
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Nagłówki tabel */
+        th {
+            background: #eef2f7;
+        }
+
+        /* Oznaczenie zdarzeń krytycznych */
+        .critical {
+            color: #a00000;
+            font-weight: bold;
+        }
+
+        /* Oznaczenie zdarzeń o wysokim priorytecie */
+        .high {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* Tekst pomocniczy i informacje dodatkowe */
+        .muted {
+            color: #666;
+        }
+
+        /* Dostosowanie tabel do urządzeń mobilnych */
+        @media (max-width: 650px) {
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================================================
+         Nagłówek raportu
+         ========================================================= -->
+    <h1>Poranny raport IT</h1>
+
+    <p class="muted">
+        Wygenerowano: {{ generated_at }}
+    </p>
+
+    <!-- =========================================================
+         Podsumowanie raportu
+         ========================================================= -->
+    <div class="summary">
+
+        <!-- Liczba problemów infrastrukturalnych -->
+        <div class="card">
+            <div>Problemy Zabbixa</div>
+            <div class="number">{{ zabbix|length }}</div>
+        </div>
+
+        <!-- Liczba alertów bezpieczeństwa -->
+        <div class="card">
+            <div>Alerty bezpieczeństwa</div>
+            <div class="number">{{ wazuh|length }}</div>
+        </div>
+
+        <!-- Liczba nowych problemów -->
+        <div class="card">
+            <div>Nowe problemy</div>
+            <div class="number">{{ new_count }}</div>
+        </div>
+
+    </div>
+
+    <!-- =========================================================
+         Sekcja 1 - problemy infrastrukturalne z Zabbixa
+         ========================================================= -->
+    <section>
+        <h2>1. Infrastruktura — Zabbix</h2>
+
+        {% if zabbix %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategoria</th>
+                        <th>Host</th>
+                        <th>Problem</th>
+                        <th>Ważność</th>
+                        <th>Czas trwania</th>
+                        <th>Potwierdzony</th>
+                        <th>Status w raporcie</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for p in zabbix %}
+                        <tr>
+                            <!-- Kategoria problemu -->
+                            <td>{{ p.category }}</td>
+
+                            <!-- Nazwa hosta, którego dotyczy problem -->
+                            <td>{{ p.host }}</td>
+
+                            <!-- Opis problemu zwrócony przez Zabbix -->
+                            <td>{{ p.name }}</td>
+
+                            <!-- Poziom ważności problemu -->
+                            <td class="{% if p.severity >= 5 %}critical{% elif p.severity >= 4 %}high{% endif %}">
+                                {{ p.severity_name }}
+                            </td>
+
+                            <!-- Czas od wykrycia problemu -->
+                            <td>{{ p.duration }}</td>
+
+                            <!-- Informacja o potwierdzeniu problemu -->
+                            <td>
+                                {{ "Tak" if p.acknowledged else "Nie" }}
+                            </td>
+
+                            <!-- Informacja, czy problem jest nowy -->
+                            <td>
+                                {{ "Nowy" if p.is_new else "Znany" }}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            <!-- Komunikat wyświetlany, gdy brak aktywnych problemów -->
+            <p>Brak problemów do wyświetlenia.</p>
+        {% endif %}
+    </section>
+
+    <!-- =========================================================
+         Sekcja 2 - alerty bezpieczeństwa z Wazuha
+         ========================================================= -->
+    <section>
+        <h2>2. Bezpieczeństwo — Wazuh</h2>
+
+        {% if wazuh %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Kategoria</th>
+                        <th>Zdarzenie</th>
+                        <th>Poziom</th>
+                        <th>Czas zdarzenia</th>
+                        <th>Pierwsze wykrycie</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for a in wazuh %}
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                {% if a.is_new %}
+                                    Nowy
+                                {% else %}
+                                    Znany
+                                {% endif %}
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>{{ a.category.split(' — ')[0] }}</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>{{ a.description }}</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="{% if a.level >= 12 %}critical{% elif a.level >= 10 %}high{% endif %}">
+                                {{ a.level }}
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>{{ a.timestamp }}</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>{{ a.first_seen }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        {% else %}
+            <!-- Komunikat wyświetlany, gdy brak istotnych alertów -->
+            <p>Brak istotnych alertów bezpieczeństwa.</p>
+        {% endif %}
+    </section>
+
+    <!-- =========================================================
+         Stopka raportu
+         ========================================================= -->
+    <p class="muted">
+        Raport testowy. Przed wykorzystaniem operacyjnym należy
+        zweryfikować źródła danych, filtry i poprawność statusów.
+    </p>
+
+</body>
+</html>

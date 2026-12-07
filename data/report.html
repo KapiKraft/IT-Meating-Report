@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <!-- Podstawowe ustawienia dokumentu -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Poranny raport IT</title>
+
+    <!-- =========================================================
+         Style CSS raportu
+         ========================================================= -->
+    <style>
+        /* Główne ustawienia dokumentu */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 18px;
+            color: #222;
+            background: #f5f7fa;
+        }
+
+        /* Nagłówki raportu */
+        h1,
+        h2 {
+            color: #183153;
+        }
+
+        /* Kontener podsumowania raportu */
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Karty ze statystykami */
+        .card {
+            flex: 1;
+            min-width: 150px;
+            padding: 16px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        /* Wartości liczbowe w kartach */
+        .number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        /* Sekcje raportu */
+        section {
+            margin-top: 28px;
+            padding: 18px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        /* Tabele z danymi Zabbixa i Wazuha */
+        table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+        }
+
+        /* Komórki tabel */
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* Nagłówki tabel */
+        th {
+            background: #eef2f7;
+        }
+
+        /* Oznaczenie zdarzeń krytycznych */
+        .critical {
+            color: #a00000;
+            font-weight: bold;
+        }
+
+        /* Oznaczenie zdarzeń o wysokim priorytecie */
+        .high {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* Tekst pomocniczy i informacje dodatkowe */
+        .muted {
+            color: #666;
+        }
+
+        /* Dostosowanie tabel do urządzeń mobilnych */
+        @media (max-width: 650px) {
+            table {
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================================================
+         Nagłówek raportu
+         ========================================================= -->
+    <h1>Poranny raport IT</h1>
+
+    <p class="muted">
+        Wygenerowano: 2026-10-30 12:44 Środkowoeuropejski czas stand.
+    </p>
+
+    <!-- =========================================================
+         Podsumowanie raportu
+         ========================================================= -->
+    <div class="summary">
+
+        <!-- Liczba problemów infrastrukturalnych -->
+        <div class="card">
+            <div>Problemy Zabbixa</div>
+            <div class="number">4</div>
+        </div>
+
+        <!-- Liczba alertów bezpieczeństwa -->
+        <div class="card">
+            <div>Alerty bezpieczeństwa</div>
+            <div class="number">10</div>
+        </div>
+
+        <!-- Liczba nowych problemów -->
+        <div class="card">
+            <div>Nowe problemy</div>
+            <div class="number">0</div>
+        </div>
+
+    </div>
+
+    <!-- =========================================================
+         Sekcja 1 - problemy infrastrukturalne z Zabbixa
+         ========================================================= -->
+    <section>
+        <h2>1. Infrastruktura — Zabbix</h2>
+
+        
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kategoria</th>
+                        <th>Host</th>
+                        <th>Problem</th>
+                        <th>Ważność</th>
+                        <th>Czas trwania</th>
+                        <th>Potwierdzony</th>
+                        <th>Status w raporcie</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+                        <tr>
+                            <!-- Kategoria problemu -->
+                            <td>Inne</td>
+
+                            <!-- Nazwa hosta, którego dotyczy problem -->
+                            <td>Wieprz</td>
+
+                            <!-- Opis problemu zwrócony przez Zabbix -->
+                            <td>&#34;DCAPulse&#34; (ECI DCA) is not running</td>
+
+                            <!-- Poziom ważności problemu -->
+                            <td class="">
+                                Średni
+                            </td>
+
+                            <!-- Czas od wykrycia problemu -->
+                            <td>24 d, 1 godz.</td>
+
+                            <!-- Informacja o potwierdzeniu problemu -->
+                            <td>
+                                Nie
+                            </td>
+
+                            <!-- Informacja, czy problem jest nowy -->
+                            <td>
+                                Znany
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Kategoria problemu -->
+                            <td>Usługi</td>
+
+                            <!-- Nazwa hosta, którego dotyczy problem -->
+                            <td>Jeziorka</td>
+
+                            <!-- Opis problemu zwrócony przez Zabbix -->
+                            <td>&#34;SQLServerReportingServices&#34; (SQL Server Reporting Services) is not running</td>
+
+                            <!-- Poziom ważności problemu -->
+                            <td class="">
+                                Średni
+                            </td>
+
+                            <!-- Czas od wykrycia problemu -->
+                            <td>23 d, 23 godz.</td>
+
+                            <!-- Informacja o potwierdzeniu problemu -->
+                            <td>
+                                Nie
+                            </td>
+
+                            <!-- Informacja, czy problem jest nowy -->
+                            <td>
+                                Znany
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Kategoria problemu -->
+                            <td>Dyski i storage</td>
+
+                            <!-- Nazwa hosta, którego dotyczy problem -->
+                            <td>HyperV1</td>
+
+                            <!-- Opis problemu zwrócony przez Zabbix -->
+                            <td>FS [DATASTORE_BAZY(C:\ClusterStorage\Volume1)]: Space is low</td>
+
+                            <!-- Poziom ważności problemu -->
+                            <td class="">
+                                Ostrzeżenie
+                            </td>
+
+                            <!-- Czas od wykrycia problemu -->
+                            <td>1 d, 3 godz.</td>
+
+                            <!-- Informacja o potwierdzeniu problemu -->
+                            <td>
+                                Nie
+                            </td>
+
+                            <!-- Informacja, czy problem jest nowy -->
+                            <td>
+                                Znany
+                            </td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Kategoria problemu -->
+                            <td>Dyski i storage</td>
+
+                            <!-- Nazwa hosta, którego dotyczy problem -->
+                            <td>HyperV2</td>
+
+                            <!-- Opis problemu zwrócony przez Zabbix -->
+                            <td>FS [DATASTORE_BAZY(C:\ClusterStorage\Volume1)]: Space is low</td>
+
+                            <!-- Poziom ważności problemu -->
+                            <td class="">
+                                Ostrzeżenie
+                            </td>
+
+                            <!-- Czas od wykrycia problemu -->
+                            <td>1 d, 3 godz.</td>
+
+                            <!-- Informacja o potwierdzeniu problemu -->
+                            <td>
+                                Nie
+                            </td>
+
+                            <!-- Informacja, czy problem jest nowy -->
+                            <td>
+                                Znany
+                            </td>
+                        </tr>
+                    
+                </tbody>
+            </table>
+
+        
+    </section>
+
+    <!-- =========================================================
+         Sekcja 2 - alerty bezpieczeństwa z Wazuha
+         ========================================================= -->
+    <section>
+        <h2>2. Bezpieczeństwo — Wazuh</h2>
+
+        
+            <table>
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Kategoria</th>
+                        <th>Zdarzenie</th>
+                        <th>Poziom</th>
+                        <th>Czas zdarzenia</th>
+                        <th>Pierwsze wykrycie</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>Windows/AD</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>NFMGROUP\a.parszuto wyłączył konto NFMGROUP\n.maciejak (zdarzenie 4725)</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T11:11:48.761Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Change user password.; ObjectId: magdalena.kowalik@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T09:42:31.299Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Update StsRefreshTokenValidFrom Timestamp.; ObjectId: magdalena.kowalik@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T09:42:31.289Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Update StsRefreshTokenValidFrom Timestamp.; ObjectId: adam.heder@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T09:11:37.163Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Change user password.; ObjectId: adam.heder@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T09:11:37.153Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Update StsRefreshTokenValidFrom Timestamp.; ObjectId: milosz.klader@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T08:09:27.879Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Change user password.; ObjectId: milosz.klader@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T08:09:27.869Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Nowy
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>NT SERVICE\MSExchangeAdminApiNetCore (Microsoft.Exchange.AdminApi.NetCore) — operacja M365: Add-MailboxPermission; ObjectId: DiscoverySearchMailbox{D919BA05-46A6-415f-80AD-7E09334BB852}; wynik: True</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-30T00:06:38.988Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-30T11:44:02.929460+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Znany
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Update StsRefreshTokenValidFrom Timestamp.; ObjectId: maciej.kluszczynski@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-29T13:29:11.459Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-29T14:11:57.382427+00:00</td>
+                        </tr>
+                    
+                        <tr>
+                            <!-- Status alertu w historii raportów -->
+                            <td>
+                                
+                                    Znany
+                                
+                            </td>
+
+                            <!-- Kategoria alertu bez dodatkowego opisu -->
+                            <td>M365</td>
+
+                            <!-- Szczegółowy opis zdarzenia bezpieczeństwa -->
+                            <td>ConnectSyncProvisioning_JEZIORKA_263712058839 — operacja M365: Change user password.; ObjectId: maciej.kluszczynski@hertz.pl; wynik: Success</td>
+
+                            <!-- Poziom ważności alertu Wazuh -->
+                            <td class="critical">
+                                13
+                            </td>
+
+                            <!-- Data i czas wystąpienia zdarzenia -->
+                            <td>2026-10-29T13:29:11.439Z</td>
+
+                            <!-- Data pierwszego zarejestrowania alertu -->
+                            <td>2026-10-29T14:11:57.382427+00:00</td>
+                        </tr>
+                    
+                </tbody>
+            </table>
+
+        
+    </section>
+
+    <!-- =========================================================
+         Stopka raportu
+         ========================================================= -->
+    <p class="muted">
+        Raport testowy. Przed wykorzystaniem operacyjnym należy
+        zweryfikować źródła danych, filtry i poprawność statusów.
+    </p>
+
+</body>
+</html>
